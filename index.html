@@ -34,5 +34,8 @@ const $=id=>document.getElementById(id);
 function pos(x,y){return [60+x*120,150+y*105]}
 function load(){grid=configs[level].grid;path=[configs[level].start];moves=0;complete=false;$('level').textContent=level+1;$('moves').textContent=0;$('score').textContent=score;$('next').style.display='none';$('msg').textContent='Connect adjacent crystals in the target sequence. Avoid the dark shards.';draw()}
 function draw(){ctx.clearRect(0,0,600,600);let grad=ctx.createRadialGradient(300,270,20,300,300,420);grad.addColorStop(0,'#34234e');grad.addColorStop(1,'#130f25');ctx.fillStyle=grad;ctx.fillRect(0,0,600,600);
+ctx.fillStyle='#f3e9ff';ctx.font='bold 17px system-ui';ctx.textAlign='left';ctx.fillText('TARGET PATTERN',35,35);
+configs[level].target.forEach((v,i)=>{ctx.fillStyle=colors[v];ctx.beginPath();ctx.arc(190+i*52,30,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()});
+ctx.fillStyle='#bdaed1';ctx.font='13px system-ui';ctx.fillText('Tap neighbouring crystals to wind the thread',35,72);
 }
 </script></body></html>
