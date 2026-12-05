@@ -48,5 +48,5 @@ if(seq.length===target.length){complete=true;let earned=Math.max(30,120-moves*5)
 else $('msg').textContent='Great! '+seq.length+' of '+target.length+' crystals matched. Keep going!';draw()}
 cv.addEventListener('click',e=>{let r=cv.getBoundingClientRect(),x=Math.round(((e.clientX-r.left)/r.width*600-60)/120),y=Math.round(((e.clientY-r.top)/r.height*600-150)/105);if(x>=0&&x<5&&y>=0&&y<5){let [px,py]=pos(x,y);if(Math.hypot(px-(e.clientX-r.left)/r.width*600,py-(e.clientY-r.top)/r.height*600)<40)tryPoint(x,y)}});
 $('undo').onclick=()=>{if(path.length>1&&!complete){path.pop();moves++;$('moves').textContent=moves;$('msg').textContent='Last thread segment removed. Continue matching the pattern.';draw()}};
-$('reset').onclick=load;
+$('reset').onclick=load;$('next').onclick=()=>{level=1;load()};load();
 </script></body></html>
