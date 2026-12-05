@@ -18,4 +18,8 @@ button.primary{background:#a34fc2}button:active{transform:scale(.98)}
 <h1>💎 Geode Bobbin</h1><p class="sub">Wind the glowing thread. Match the crystal pattern. Avoid the shards!</p>
 <div class="stats"><div class="pill">Level <span id="level">1</span>/2</div><div class="pill">🧵 Moves: <span id="moves">0</span></div><div class="pill">⭐ Score: <span id="score">0</span></div></div>
 <div class="panel"><canvas id="board" width="600" height="600"></canvas></div>
-</main></body></html>
+<p class="info"><b>How to play:</b> Tap adjacent glowing crystal points to connect them with thread. Match the target colour sequence shown at the top. Avoid dark shard tiles, and don't revisit a point. Complete the pattern using the fewest moves!</p>
+<div class="controls"><button class="primary" id="undo">↶ Undo</button><button id="reset">↻ Restart level</button><button id="next" style="display:none">Next level →</button></div>
+<div id="msg">Start at the bright purple crystal, then connect neighbouring points to match the pattern.</div>
+</main>
+</body></html>
