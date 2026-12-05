@@ -39,5 +39,6 @@ configs[level].target.forEach((v,i)=>{ctx.fillStyle=colors[v];ctx.beginPath();ct
 ctx.fillStyle='#bdaed1';ctx.font='13px system-ui';ctx.fillText('Tap neighbouring crystals to wind the thread',35,72);
 // paths
 if(path.length){ctx.beginPath();path.forEach(([x,y],i)=>{let [px,py]=pos(x,y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.strokeStyle='#f0a4ff';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#d58cff';ctx.shadowBlur=15;ctx.stroke();ctx.shadowBlur=0}
+for(let y=0;y<5;y++)for(let x=0;x<5;x++){let v=grid[y][x],[px,py]=pos(x,y),visited=path.some(([a,b])=>a===x&&b===y);if(v!=='X'){ctx.save();ctx.shadowColor=colors[v];ctx.shadowBlur=visited?19:9;ctx.fillStyle=colors[v];ctx.beginPath();ctx.moveTo(px,py-23);ctx.lineTo(px+20,py-5);ctx.lineTo(px+13,py+20);ctx.lineTo(px-13,py+20);ctx.lineTo(px-20,py-5);ctx.closePath();ctx.fill();ctx.restore();if(visited){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}}}
 }
 </script></body></html>
