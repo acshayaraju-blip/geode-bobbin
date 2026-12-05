@@ -41,4 +41,6 @@ ctx.fillStyle='#bdaed1';ctx.font='13px system-ui';ctx.fillText('Tap neighbouring
 if(path.length){ctx.beginPath();path.forEach(([x,y],i)=>{let [px,py]=pos(x,y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.strokeStyle='#f0a4ff';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#d58cff';ctx.shadowBlur=15;ctx.stroke();ctx.shadowBlur=0}
 for(let y=0;y<5;y++)for(let x=0;x<5;x++){let v=grid[y][x],[px,py]=pos(x,y),visited=path.some(([a,b])=>a===x&&b===y);if(v==='X'){ctx.fillStyle='#373047';ctx.beginPath();ctx.moveTo(px,py-23);ctx.lineTo(px+20,py+16);ctx.lineTo(px-20,py+16);ctx.closePath();ctx.fill();ctx.strokeStyle='#746480';ctx.stroke();ctx.fillStyle='#c4b4d0';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('×',px,py+5)}else{ctx.save();ctx.shadowColor=colors[v];ctx.shadowBlur=visited?19:9;ctx.fillStyle=colors[v];ctx.beginPath();ctx.moveTo(px,py-23);ctx.lineTo(px+20,py-5);ctx.lineTo(px+13,py+20);ctx.lineTo(px-13,py+20);ctx.lineTo(px-20,py-5);ctx.closePath();ctx.fill();ctx.restore();if(visited){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}}}
 }
+function tryPoint(x,y){if(complete)return;let last=path[path.length-1],dx=Math.abs(x-last[0]),dy=Math.abs(y-last[1]);if(dx+dy!==1){$('msg').textContent='Choose a crystal directly above, below, left or right of the last one.';return}
+}
 </script></body></html>
