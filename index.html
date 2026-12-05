@@ -37,5 +37,7 @@ function draw(){ctx.clearRect(0,0,600,600);let grad=ctx.createRadialGradient(300
 ctx.fillStyle='#f3e9ff';ctx.font='bold 17px system-ui';ctx.textAlign='left';ctx.fillText('TARGET PATTERN',35,35);
 configs[level].target.forEach((v,i)=>{ctx.fillStyle=colors[v];ctx.beginPath();ctx.arc(190+i*52,30,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()});
 ctx.fillStyle='#bdaed1';ctx.font='13px system-ui';ctx.fillText('Tap neighbouring crystals to wind the thread',35,72);
+// paths
+if(path.length){ctx.beginPath();path.forEach(([x,y],i)=>{let [px,py]=pos(x,y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.strokeStyle='#f0a4ff';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#d58cff';ctx.shadowBlur=15;ctx.stroke();ctx.shadowBlur=0}
 }
 </script></body></html>
