@@ -31,4 +31,6 @@ const configs=[
 const colors={P:'#d58cff',B:'#69d8ff',C:'#ffc76b',X:'#373047'};
 let level=0,score=0,path=[],moves=0,complete=false,grid=[];
 const $=id=>document.getElementById(id);
+function pos(x,y){return [60+x*120,150+y*105]}
+function load(){grid=configs[level].grid;path=[configs[level].start];moves=0;complete=false;$('level').textContent=level+1;$('moves').textContent=0;$('score').textContent=score;$('next').style.display='none';$('msg').textContent='Connect adjacent crystals in the target sequence. Avoid the dark shards.';draw()}
 </script></body></html>
