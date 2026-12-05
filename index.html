@@ -22,4 +22,9 @@ button.primary{background:#a34fc2}button:active{transform:scale(.98)}
 <div class="controls"><button class="primary" id="undo">↶ Undo</button><button id="reset">↻ Restart level</button><button id="next" style="display:none">Next level →</button></div>
 <div id="msg">Start at the bright purple crystal, then connect neighbouring points to match the pattern.</div>
 </main>
-</body></html>
+<script>
+const cv=document.getElementById('board'),ctx=cv.getContext('2d');
+const colors={P:'#d58cff',B:'#69d8ff',C:'#ffc76b',X:'#373047'};
+let level=0,score=0,path=[],moves=0,complete=false,grid=[];
+const $=id=>document.getElementById(id);
+</script></body></html>
